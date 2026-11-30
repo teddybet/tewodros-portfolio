@@ -1,786 +1,1274 @@
+
+import Image from "next/image";
+import Link from "next/link";
 import Surface3D from "@/components/Surface3D";
+
+const github = "https://github.com/teddybet";
+const research = `${github}/animal-mnist-public`;
+
+const primaryButton =
+  "inline-flex items-center justify-center gap-3 rounded-xl bg-blue-500 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-blue-400";
+
+const secondaryButton =
+  "inline-flex items-center justify-center gap-3 rounded-xl border border-slate-700 px-6 py-3.5 text-sm font-medium text-slate-200 transition hover:border-blue-400 hover:text-blue-400";
+
+const container = "mx-auto max-w-7xl px-6 sm:px-8";
+
+const skills = [
+  {
+    number: "01",
+    title: "Programming",
+    items: ["Python", "R", "SQL", "Java", "MATLAB", "TypeScript"],
+  },
+  {
+    number: "02",
+    title: "Machine Learning",
+    items: [
+      "PyTorch",
+      "Scikit-learn",
+      "Neural Networks",
+      "CNNs",
+      "Model Optimization",
+      "Model Evaluation",
+    ],
+  },
+  {
+    number: "03",
+    title: "Applied Mathematics",
+    items: [
+      "Numerical Analysis",
+      "Linear Algebra",
+      "Probability",
+      "Statistical Inference",
+      "Optimization",
+      "Mathematical Modeling",
+    ],
+  },
+  {
+    number: "04",
+    title: "Scientific Computing",
+    items: [
+      "NumPy",
+      "Pandas",
+      "Matplotlib",
+      "Maple",
+      "Jupyter",
+      "Google Colab",
+    ],
+  },
+  {
+    number: "05",
+    title: "Research Methods",
+    items: [
+      "Experimental Design",
+      "Hypothesis Testing",
+      "Confidence Intervals",
+      "Robustness Analysis",
+      "Reproducibility",
+      "Scientific Writing",
+    ],
+  },
+  {
+    number: "06",
+    title: "Development",
+    items: [
+      "Git",
+      "GitHub",
+      "React",
+      "Next.js",
+      "LaTeX",
+      "VS Code",
+    ],
+  },
+];
+
+function SectionHeading({
+  label,
+  title,
+  description,
+}: {
+  label: string;
+  title: string;
+  description?: string;
+}) {
+  return (
+    <div className="mb-12 max-w-3xl">
+      <p className="section-label mb-4">{label}</p>
+
+      <h2 className="text-3xl font-semibold leading-tight tracking-tight text-slate-100 sm:text-5xl">
+        {title}
+      </h2>
+
+      {description && (
+        <p className="mt-5 text-base leading-8 text-slate-400 sm:text-lg">
+          {description}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function Tags({ items }: { items: string[] }) {
+  return (
+    <div className="flex flex-wrap gap-2">
+      {items.map((item) => (
+        <span
+          key={item}
+          className="rounded-md border border-slate-800 bg-slate-900/60 px-3 py-1.5 font-mono text-xs text-slate-400"
+        >
+          {item}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function Metric({
+  value,
+  label,
+  detail,
+}: {
+  value: string;
+  label: string;
+  detail?: string;
+}) {
+  return (
+    <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-5">
+      <p className="text-3xl font-semibold tracking-tight text-blue-400 sm:text-4xl">
+        {value}
+      </p>
+
+      <p className="mt-2 text-sm font-medium text-slate-200">
+        {label}
+      </p>
+
+      {detail && (
+        <p className="mt-1 text-xs leading-5 text-slate-500">
+          {detail}
+        </p>
+      )}
+    </div>
+  );
+}
+
+function ResearchFigure({
+  file,
+  title,
+  description,
+}: {
+  file: string;
+  title: string;
+  description: string;
+}) {
+  return (
+    <figure className="overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+      <div className="relative aspect-[16/10] bg-white">
+        <Image
+          src={`/projects/animal-mnist/${file}`}
+          alt={title}
+          fill
+          sizes="(max-width: 768px) 100vw, 50vw"
+          className="object-contain p-3"
+        />
+      </div>
+
+      <figcaption className="p-5">
+        <p className="text-sm font-semibold text-slate-200">
+          {title}
+        </p>
+
+        <p className="mt-2 text-sm leading-6 text-slate-400">
+          {description}
+        </p>
+      </figcaption>
+    </figure>
+  );
+}
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-black text-white">
-      {/* Navigation */}
-      <nav className="mx-auto flex h-24 max-w-7xl items-center justify-between px-8">
-        <a
-          href="#"
-          className="text-xl font-semibold tracking-tight text-white"
+    <main className="min-h-screen overflow-hidden bg-[#080a0f] text-slate-100">
+
+      {/* NAVIGATION */}
+
+      <header className="sticky top-0 z-50 border-b border-slate-800/70 bg-[#080a0f]/95 backdrop-blur-xl">
+        <nav
+          aria-label="Main navigation"
+          className={`${container} flex min-h-20 flex-wrap items-center justify-between gap-4 py-4`}
         >
-          Tewodros<span className="text-blue-400">.</span>
-        </a>
-
-        <div className="flex items-center gap-8 text-sm text-zinc-400">
-          <a href="#about" className="transition hover:text-white">
-            About
+          <a href="#" className="text-xl font-semibold tracking-tight">
+            Tewodros<span className="text-blue-400">.</span>
           </a>
 
-          <a href="#projects" className="transition hover:text-white">
-            Projects
-          </a>
-
-          <a href="#skills" className="transition hover:text-white">
-            Skills
-          </a>
-
-          <a href="#contact" className="transition hover:text-white">
-            Contact
-          </a>
-        </div>
-      </nav>
-
-      {/* Hero */}
-      <section className="mx-auto grid min-h-[calc(100vh-6rem)] max-w-7xl grid-cols-1 items-center gap-12 px-8 lg:grid-cols-[1.25fr_0.75fr]">
-        {/* Left side */}
-        <div className="max-w-4xl">
-          <p className="mb-6 text-sm font-medium uppercase tracking-[0.28em] text-blue-400">
-            Data Science · Applied Mathematics · Machine Learning
-          </p>
-
-          <h1 className="text-6xl font-semibold leading-[1.02] tracking-[-0.045em] sm:text-7xl lg:text-[5.5rem]">
-            I build with data,
-            <br />
-            mathematics &amp;
-            <br />
-            <span className="text-zinc-500">computation.</span>
-          </h1>
-
-          <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-400 sm:text-xl">
-            I&apos;m Tewodros Tadesse, a Data Science student exploring machine
-            learning, applied mathematics, numerical methods, and scientific
-            computing through practical computational projects.
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center gap-4">
-            <a
-              href="#projects"
-              className="rounded-full bg-white px-7 py-3.5 text-sm font-medium text-black transition hover:bg-zinc-200"
-            >
-              View Projects
-            </a>
-
-            <a
-              href="/resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="rounded-full border border-zinc-700 px-7 py-3.5 text-sm font-medium text-white transition hover:border-zinc-500 hover:bg-zinc-900"
-            >
-              View Résumé
-            </a>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3 text-xs text-slate-400 sm:gap-x-7 sm:text-sm">
+            {[
+              ["About", "#about"],
+              ["Research", "#research"],
+              ["Projects", "#projects"],
+              ["Experience", "#experience"],
+              ["Skills", "#skills"],
+              ["Contact", "#contact"],
+            ].map(([label, href]) => (
+              <a
+                key={label}
+                href={href}
+                className="transition hover:text-blue-400"
+              >
+                {label}
+              </a>
+            ))}
           </div>
 
-          <div className="mt-16 flex flex-wrap items-center gap-8 border-t border-zinc-800 pt-6 text-sm text-zinc-500">
-            <span>Python</span>
-            <span>R</span>
-            <span>SQL</span>
-            <span>Numerical Methods</span>
-            <span>Scientific Computing</span>
-          </div>
-        </div>
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden rounded-lg border border-slate-700 px-4 py-2 text-sm transition hover:border-blue-400 lg:block"
+          >
+            View CV
+          </a>
+        </nav>
+      </header>
 
-        {/* Right side visual */}
-        <div className="hidden lg:block">
-          <Surface3D />
-        </div>
-      </section>
+      {/* HERO */}
 
-      {/* About */}
-      <section
-        id="about"
-        className="border-y border-zinc-900 bg-zinc-950/40"
-      >
-        <div className="mx-auto grid max-w-7xl gap-16 px-8 py-28 lg:grid-cols-[0.8fr_1.2fr]">
-          {/* Section label */}
-          <div>
-            <p className="text-sm font-medium uppercase tracking-[0.28em] text-blue-400">
-              About
-            </p>
+      <section className="portfolio-grid hero-glow relative border-b border-slate-800/70">
+        <div className={`${container} grid min-h-[760px] items-center gap-12 py-24 lg:grid-cols-[1.15fr_0.85fr]`}>
 
-            <p className="mt-5 font-mono text-sm leading-6 text-zinc-600">
-              Data Science
-              <br />
-              York University
-              <br />
-              Toronto, Canada
-            </p>
-          </div>
-
-          {/* About content */}
-          <div>
-            <h2 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-              Exploring the intersection of
-              <span className="text-zinc-500">
-                {" "}
-                data, mathematics, and computation.
+          <div className="fade-in">
+            <div className="mb-8 inline-flex items-center gap-3 rounded-full border border-blue-500/20 bg-blue-500/5 px-4 py-2">
+              <span className="h-2 w-2 rounded-full bg-blue-400" />
+              <span className="text-xs font-medium text-blue-300">
+                Data Science · York University
               </span>
-            </h2>
-
-            <div className="mt-10 grid gap-8 text-base leading-8 text-zinc-400 sm:grid-cols-2">
-              <p>
-                I&apos;m a Data Science student at York University with
-                interests in machine learning, applied mathematics, and
-                scientific computing. I enjoy using computation to explore
-                mathematical ideas, analyze data, and build tools that turn
-                theory into practical results.
-              </p>
-
-              <p>
-                My current work includes numerical algorithms, physics
-                simulations, interactive mathematical applications, and
-                experimental analysis of AI-generated code. I&apos;m
-                continuing to strengthen my foundations in statistics,
-                machine learning, and computational problem solving.
-              </p>
             </div>
 
-            {/* Focus areas */}
-            <div className="mt-12 border-t border-zinc-800 pt-8">
-              <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-600">
-                Areas of Focus
-              </p>
+            <p className="section-label mb-6">
+              Research / Mathematics / Computation
+            </p>
 
-              <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm text-zinc-300">
-                <span>Machine Learning</span>
-                <span>Applied Mathematics</span>
-                <span>Scientific Computing</span>
-                <span>Numerical Methods</span>
-                <span>Data Analysis</span>
+            <h1 className="max-w-4xl text-5xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-6xl xl:text-7xl">
+              Exploring intelligence through
+              <span className="gradient-text block">
+                mathematics and computation.
+              </span>
+            </h1>
+
+            <p className="mt-8 max-w-2xl text-lg leading-8 text-slate-400">
+              I&apos;m Tewodros Tadesse, a Data Science student at
+              York University with research interests in machine
+              learning, applied mathematics, statistical modeling,
+              and scientific computing.
+            </p>
+
+            <p className="mt-4 max-w-2xl text-base leading-7 text-slate-500">
+              My work combines mathematical reasoning, computational
+              experimentation, and data-driven analysis to investigate
+              complex problems.
+            </p>
+
+            <div className="mt-10 flex flex-wrap gap-4">
+              <a href="#research" className={primaryButton}>
+                Explore My Research ↗
+              </a>
+
+              <a
+                href="/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className={secondaryButton}
+              >
+                View Résumé
+              </a>
+            </div>
+
+            <div className="mt-10 flex flex-wrap gap-6 text-sm text-slate-400">
+              <a
+                href={github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-blue-400"
+              >
+                GitHub ↗
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/tewodros-tadesse"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition hover:text-blue-400"
+              >
+                LinkedIn ↗
+              </a>
+
+              <a
+                href="https://mail.google.com/mail/?view=cm&fs=1&to=teddybet@my.yorku.ca"
+                className="transition hover:text-blue-400"
+              >
+                Email ↗
+              </a>
+            </div>
+          </div>
+
+          <div className="fade-in-delay hidden lg:block">
+            <div className="relative overflow-hidden rounded-3xl border border-slate-800 bg-slate-950/40 p-5">
+              <div className="mb-4 flex items-center justify-between">
+                <p className="font-mono text-xs tracking-widest text-slate-500">
+                  COMPUTATIONAL VISUALIZATION
+                </p>
+
+                <span className="rounded-md border border-blue-500/20 px-2 py-1 font-mono text-xs text-blue-400">
+                  3D
+                </span>
+              </div>
+
+              <Surface3D />
+
+              <div className="mt-4 border-t border-slate-800 pt-4">
+                <p className="font-mono text-xs text-slate-500">
+                  Mathematics · Geometry · Numerical Computation
+                </p>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Projects */}
-      <section id="projects" className="mx-auto max-w-7xl px-8 py-28">
-        <div className="mb-14">
-          <p className="mb-4 text-sm font-medium uppercase tracking-[0.28em] text-blue-400">
-            Selected Work
+      {/* RESEARCH SUMMARY */}
+
+      <section className="border-b border-slate-800 bg-[#0c1018]">
+        <div className={`${container} py-10`}>
+          <p className="section-label mb-6">
+            Independent Animal-MNIST Research
           </p>
 
-          <h2 className="max-w-3xl text-4xl font-semibold tracking-tight sm:text-5xl">
-            Projects built with mathematics, data, and computation.
-          </h2>
+          <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+            {[
+              ["39", "Training experiments"],
+              ["97.46%", "Mean test accuracy"],
+              ["38", "Robustness evaluations"],
+              ["36.66%", "Relative error reduction"],
+            ].map(([value, label]) => (
+              <div key={label} className="border-l border-slate-700 pl-5">
+                <p className="text-3xl font-semibold tracking-tight text-blue-400 sm:text-4xl">
+                  {value}
+                </p>
 
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-zinc-400">
-            A selection of projects exploring numerical methods, scientific
-            computing, machine learning, and computational problem solving.
-          </p>
+                <p className="mt-2 text-sm text-slate-400">
+                  {label}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ABOUT */}
+
+      <section id="about" className={`${container} py-24 sm:py-32`}>
+        <div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+
+          <div>
+            <SectionHeading
+              label="01 / About"
+              title="Mathematical foundations. Computational exploration."
+            />
+
+            <div className="space-y-6 text-base leading-8 text-slate-400">
+              <p>
+                I am pursuing an Honours Bachelor of Science in Data
+                Science at York University, specializing in the
+                computation stream. My academic interests lie at the
+                intersection of mathematics, statistics, and computer
+                science.
+              </p>
+
+              <p>
+                I am particularly interested in understanding how
+                mathematical principles influence machine learning
+                algorithms, how computational models generalize to
+                unseen data, and how predictive performance can be
+                evaluated beyond conventional accuracy metrics.
+              </p>
+
+              <p>
+                My current work includes independent deep learning
+                research, healthcare AI fairness, environmental data
+                analysis, and interactive numerical mathematics.
+              </p>
+            </div>
+          </div>
+
+          <div className="space-y-5">
+
+            <div className="glass-panel rounded-2xl p-7">
+              <p className="section-label mb-5">Education</p>
+
+              <h3 className="text-xl font-semibold">
+                York University
+              </h3>
+
+              <p className="mt-3 text-sm leading-6 text-slate-300">
+                Honours Bachelor of Science
+              </p>
+
+              <p className="mt-1 text-sm text-slate-400">
+                Data Science — Computation Stream
+              </p>
+
+              <p className="mt-5 font-mono text-xs text-blue-400">
+                Expected graduation: 2027
+              </p>
+
+              <p className="mt-2 text-sm text-slate-500">
+                Toronto, Ontario, Canada
+              </p>
+            </div>
+
+            <div className="glass-panel rounded-2xl p-7">
+              <p className="section-label mb-5">
+                Research Interests
+              </p>
+
+              <div className="space-y-4 text-sm text-slate-300">
+                {[
+                  "Machine Learning Theory and Methods",
+                  "Neural Network Optimization",
+                  "Generalization and Robustness",
+                  "Numerical Analysis and Scientific Computing",
+                  "Statistical Modeling and Responsible AI",
+                ].map((interest) => (
+                  <div key={interest} className="flex items-start gap-3">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-blue-400" />
+                    <span>{interest}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* FLAGSHIP RESEARCH */}
+
+      <section
+        id="research"
+        className="border-y border-slate-800 bg-[#0b0f17]"
+      >
+        <div className={`${container} py-24 sm:py-32`}>
+          <SectionHeading
+            label="02 / Featured Research"
+            title="Beyond classification accuracy."
+            description="An independent experimental investigation into the relationships between neural network architecture, optimization, generalization, robustness, and computational efficiency."
+          />
+
+          <article className="overflow-hidden rounded-3xl border border-slate-800 bg-[#0e1420]">
+
+            <div className="grid gap-10 p-7 sm:p-10 lg:grid-cols-2 lg:p-12">
+
+              <div>
+                <div className="mb-6 flex flex-wrap gap-3">
+                  <span className="rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1.5 text-xs text-blue-300">
+                    Independent Research
+                  </span>
+
+                  <span className="rounded-full border border-slate-700 px-3 py-1.5 text-xs text-slate-400">
+                    Preprint · 2026
+                  </span>
+                </div>
+
+                <h3 className="text-3xl font-semibold leading-tight tracking-tight sm:text-4xl">
+                  An Experimental Investigation of Neural Networks
+                  on Animal-MNIST
+                </h3>
+
+                <p className="mt-5 text-sm text-slate-400">
+                  Tewodros Tadesse · York University
+                </p>
+
+                <p className="mt-7 text-base leading-8 text-slate-400">
+                  This research investigates how architectural
+                  choices, optimization algorithms, regularization,
+                  and training dataset size influence convolutional
+                  neural network performance.
+                </p>
+
+                <p className="mt-5 text-base leading-8 text-slate-400">
+                  The experimental framework includes controlled
+                  comparisons, computational benchmarking,
+                  synthetic corruption testing, and statistical
+                  validation across five paired random seeds.
+                </p>
+
+                <div className="mt-8">
+                  <Tags
+                    items={[
+                      "Python",
+                      "PyTorch",
+                      "CNN",
+                      "Statistical Inference",
+                      "Optimization",
+                      "Deep Learning",
+                    ]}
+                  />
+                </div>
+
+                <div className="mt-9 flex flex-wrap gap-4">
+                  <a
+                    href={research}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={primaryButton}
+                  >
+                    View Research ↗
+                  </a>
+
+                  <a
+                    href={`${research}/blob/main/notebooks/animal_mnist_experimental_study.ipynb`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={secondaryButton}
+                  >
+                    Experimental Notebook ↗
+                  </a>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-2 content-start gap-4">
+                <Metric
+                  value="97.46%"
+                  label="Mean test accuracy"
+                  detail="Improved CNN"
+                />
+
+                <Metric
+                  value="+1.47 pp"
+                  label="Accuracy improvement"
+                  detail="Across five paired seeds"
+                />
+
+                <Metric
+                  value="36.66%"
+                  label="Relative error reduction"
+                  detail="Compared with original CNN"
+                />
+
+                <Metric
+                  value="39"
+                  label="Training experiments"
+                  detail="Controlled experimental comparisons"
+                />
+
+                <div className="col-span-2 rounded-xl border border-slate-800 bg-slate-950/60 p-6">
+                  <p className="section-label mb-4">
+                    Statistical Estimation
+                  </p>
+
+                  <p className="font-mono text-xl text-slate-200 sm:text-2xl">
+                    [1.3023, 1.6377]
+                  </p>
+
+                  <p className="mt-3 text-sm leading-6 text-slate-400">
+                    95% paired confidence interval for the mean
+                    accuracy improvement, in percentage points.
+                  </p>
+                </div>
+              </div>
+
+            </div>
+
+            {/* RESEARCH RESULTS TABLE */}
+
+            <div className="border-t border-slate-800 p-7 sm:p-10 lg:p-12">
+              <p className="section-label mb-6">
+                Comparative Experimental Results
+              </p>
+
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[520px] text-left text-sm">
+                  <thead className="border-b border-slate-700 text-slate-400">
+                    <tr>
+                      <th className="py-4 pr-4 font-medium">Metric</th>
+                      <th className="py-4 pr-4 font-medium">Original CNN</th>
+                      <th className="py-4 font-medium">Improved CNN</th>
+                    </tr>
+                  </thead>
+
+                  <tbody className="divide-y divide-slate-800">
+                    {[
+                      ["Mean test accuracy", "95.99%", "97.46%"],
+                      ["Mean validation accuracy", "95.80%", "97.125%"],
+                      ["Mean corruption accuracy", "78.693%", "75.255%"],
+                      ["Mean training time", "11.60 s", "156.30 s"],
+                    ].map(([label, original, improved]) => (
+                      <tr key={label}>
+                        <td className="py-5 pr-4 text-slate-300">
+                          {label}
+                        </td>
+
+                        <td className="py-5 pr-4 font-mono text-slate-400">
+                          {original}
+                        </td>
+
+                        <td className="py-5 font-mono text-slate-200">
+                          {improved}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+
+              <div className="mt-8 rounded-xl border-l-2 border-blue-400 bg-blue-500/5 p-6">
+                <p className="text-sm font-semibold text-blue-300">
+                  Principal Research Finding
+                </p>
+
+                <p className="mt-3 text-base leading-7 text-slate-300">
+                  Higher classification accuracy does not necessarily
+                  imply stronger robustness or computational
+                  efficiency. The improved CNN achieved better clean
+                  accuracy and data efficiency but required more
+                  training time and exhibited greater sensitivity to
+                  Gaussian noise.
+                </p>
+              </div>
+            </div>
+
+            {/* SCIENTIFIC FIGURES */}
+
+            <div className="border-t border-slate-800 p-7 sm:p-10 lg:p-12">
+              <p className="section-label mb-6">
+                Selected Scientific Visualizations
+              </p>
+
+              <div className="grid gap-6 md:grid-cols-2">
+                <ResearchFigure
+                  file="statistical_accuracy_verification.png"
+                  title="Statistical Performance Verification"
+                  description="Comparison of the original and improved CNN across paired random seeds."
+                />
+
+                <ResearchFigure
+                  file="robustness_clean_accuracy_tradeoff.png"
+                  title="Accuracy and Robustness Trade-offs"
+                  description="Analysis of clean classification performance relative to performance under synthetic image corruption."
+                />
+
+                <ResearchFigure
+                  file="data_efficiency_sample_comparison.png"
+                  title="Data Efficiency and Sample Complexity"
+                  description="Validation performance across nested, stratified training dataset sizes."
+                />
+
+                <ResearchFigure
+                  file="architecture_accuracy_complexity.png"
+                  title="Architecture and Model Complexity"
+                  description="Investigation of classification performance relative to neural network parameter counts."
+                />
+              </div>
+
+              <p className="mt-8 text-xs leading-6 text-slate-500">
+                Research status: Independent, non-peer-reviewed
+                preprint. The experiments use a single dataset,
+                and the test partition was previously used in
+                the preceding collaborative study. Independent
+                reproduction has not yet been verified. The complete
+                manuscript is preserved separately.
+              </p>
+            </div>
+
+          </article>
+        </div>
+      </section>
+
+      {/* SELECTED PROJECTS */}
+
+      <section id="projects" className={`${container} py-24 sm:py-32`}>
+        <SectionHeading
+          label="03 / Selected Projects"
+          title="Research and computational projects."
+          description="Selected work spanning responsible artificial intelligence, environmental data science, numerical mathematics, and experimental analysis."
+        />
+
+        <div className="grid gap-6 lg:grid-cols-2">
+
+          {/* HEALTHCARE AI */}
+
+          <article className="research-card rounded-2xl p-8">
+            <p className="section-label">
+              01 / Responsible AI
+            </p>
+
+            <div className="my-8 rounded-xl border border-slate-800 bg-slate-950/70 p-6">
+              <p className="font-mono text-xs tracking-widest text-slate-500">
+                RESEARCH FRAMEWORK
+              </p>
+
+              <div className="mt-6 grid grid-cols-2 gap-3">
+                {[
+                  "Population Representation",
+                  "Algorithmic Fairness",
+                  "Statistical Reliability",
+                  "Model Governance",
+                ].map((item) => (
+                  <div
+                    key={item}
+                    className="flex min-h-20 items-center justify-center rounded-lg border border-blue-500/15 bg-blue-500/5 p-3 text-center text-xs leading-5 text-blue-300"
+                  >
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <h3 className="text-2xl font-semibold tracking-tight">
+              Healthcare AI Fairness
+            </h3>
+
+            <p className="mt-3 text-sm text-blue-400">
+              Industry-Partnered Capstone · Ongoing
+            </p>
+
+            <p className="mt-5 text-sm leading-7 text-slate-400">
+              Leading a university capstone research team
+              investigating population representativeness,
+              algorithmic fairness, and statistical reliability
+              within a healthcare AI context.
+            </p>
+
+            <p className="mt-4 text-sm leading-7 text-slate-400">
+              The work includes research planning, requirements
+              analysis, statistical evaluation design, and
+              responsible AI governance considerations.
+            </p>
+
+            <div className="mt-6">
+              <Tags
+                items={[
+                  "Responsible AI",
+                  "Statistical Inference",
+                  "Fairness",
+                  "Research Leadership",
+                ]}
+              />
+            </div>
+
+            <p className="mt-7 border-t border-slate-800 pt-5 text-xs leading-6 text-slate-500">
+              Internal project details are not publicly disclosed.
+            </p>
+          </article>
+
+          {/* SAMAWADA */}
+
+          <article className="research-card rounded-2xl p-8">
+            <p className="section-label">
+              02 / Environmental Data Science
+            </p>
+
+            <div className="my-8 grid grid-cols-2 gap-3">
+              <Metric
+                value="19"
+                label="Complete years"
+                detail="Annual rainfall analysis"
+              />
+
+              <Metric
+                value="365.96"
+                label="Mean annual rainfall"
+                detail="Millimeters"
+              />
+
+              <Metric
+                value="49"
+                label="Spatial grid cells"
+                detail="Satellite precipitation data"
+              />
+
+              <Metric
+                value="27.96%"
+                label="Rainfall variability"
+                detail="Coefficient of variation"
+              />
+            </div>
+
+            <h3 className="text-2xl font-semibold tracking-tight">
+              Environmental and Water Resource Analysis
+            </h3>
+
+            <p className="mt-3 text-sm text-blue-400">
+              Samawada · Volunteer Research
+            </p>
+
+            <p className="mt-5 text-sm leading-7 text-slate-400">
+              An applied environmental data analysis project
+              supporting water resource planning through
+              satellite-derived precipitation data, temporal
+              analysis, and geospatial methods.
+            </p>
+
+            <p className="mt-4 text-sm leading-7 text-slate-400">
+              The analysis examines long-term rainfall variability,
+              seasonal patterns, and potential implications for
+              water resource planning using NASA GPM IMERG data.
+            </p>
+
+            <div className="mt-6">
+              <Tags
+                items={[
+                  "Python",
+                  "NASA GPM",
+                  "Time Series",
+                  "Geospatial Analysis",
+                  "Statistics",
+                ]}
+              />
+            </div>
+
+            <p className="mt-7 border-t border-slate-800 pt-5 text-xs leading-6 text-slate-500">
+              Precipitation analysis does not independently
+              establish groundwater availability or well capacity.
+            </p>
+          </article>
+
+          {/* LAGRANGE */}
+
+          <article className="research-card overflow-hidden rounded-2xl">
+            <div className="relative aspect-[16/9] border-b border-slate-800 bg-black">
+              <Image
+                src="/projects/lagrange-interpolation.png"
+                alt="Interactive Lagrange polynomial interpolation application"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-contain p-4"
+              />
+            </div>
+
+            <div className="p-8">
+              <p className="section-label">
+                03 / Numerical Mathematics
+              </p>
+
+              <h3 className="mt-5 text-2xl font-semibold tracking-tight">
+                Lagrange Interpolation Explorer
+              </h3>
+
+              <p className="mt-3 text-sm text-blue-400">
+                Interactive Scientific Computing Application
+              </p>
+
+              <p className="mt-5 text-sm leading-7 text-slate-400">
+                An interactive numerical analysis application
+                adapted from my original Maple project.
+                Users can investigate polynomial interpolation,
+                basis functions, node placement, and numerical
+                approximation error in real time.
+              </p>
+
+              <div className="mt-6">
+                <Tags
+                  items={[
+                    "TypeScript",
+                    "React",
+                    "Math.js",
+                    "Recharts",
+                    "Numerical Analysis",
+                  ]}
+                />
+              </div>
+
+              <div className="mt-8">
+                <Link href="/projects/lagrange" className={primaryButton}>
+                  Launch Interactive Demo ↗
+                </Link>
+              </div>
+            </div>
+          </article>
+
+          {/* AI-GENERATED CODE */}
+
+          <article className="research-card rounded-2xl p-8">
+            <p className="section-label">
+              04 / Experimental AI Research
+            </p>
+
+            <div className="my-8 rounded-xl border border-slate-800 bg-slate-950/70 p-6">
+              <p className="font-mono text-xs tracking-widest text-slate-500">
+                LOGICAL ACCURACY
+              </p>
+
+              <div className="mt-6 flex items-center gap-4">
+                <span className="text-4xl font-semibold text-slate-300 sm:text-5xl">
+                  94%
+                </span>
+
+                <span className="text-2xl text-slate-600">→</span>
+
+                <span className="text-4xl font-semibold text-blue-400 sm:text-5xl">
+                  100%
+                </span>
+              </div>
+
+              <div className="mt-8 space-y-5">
+                <div>
+                  <div className="mb-2 flex justify-between text-xs text-slate-400">
+                    <span>Simple prompts</span>
+                    <span>47 / 50</span>
+                  </div>
+
+                  <div className="h-2 rounded-full bg-slate-800">
+                    <div className="h-full w-[94%] rounded-full bg-slate-500" />
+                  </div>
+                </div>
+
+                <div>
+                  <div className="mb-2 flex justify-between text-xs text-slate-400">
+                    <span>Detailed prompts</span>
+                    <span>50 / 50</span>
+                  </div>
+
+                  <div className="h-2 rounded-full bg-slate-800">
+                    <div className="h-full w-full rounded-full bg-blue-400" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h3 className="text-2xl font-semibold tracking-tight">
+              Reducing Logical Errors in AI-Generated Code
+            </h3>
+
+            <p className="mt-3 text-sm text-blue-400">
+              Collaborative Experimental Study
+            </p>
+
+            <p className="mt-5 text-sm leading-7 text-slate-400">
+              A controlled comparison of simple and detailed
+              prompts across 50 paired data aggregation tasks,
+              evaluating the logical correctness of AI-generated
+              Python code against expected outputs.
+            </p>
+
+            <p className="mt-4 text-sm leading-7 text-slate-400">
+              My contributions included prompt development,
+              experimental execution, output verification,
+              error classification, and team coordination.
+            </p>
+
+            <div className="mt-6">
+              <Tags
+                items={[
+                  "Python",
+                  "Generative AI",
+                  "Prompt Design",
+                  "Statistical Testing",
+                ]}
+              />
+            </div>
+          </article>
+
         </div>
 
-        {/* PROJECT 01 — Lagrange Interpolation Explorer */}
-        <div className="overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950">
-          <div className="grid lg:grid-cols-[1.05fr_0.95fr]">
-            {/* Project visual */}
-            <div className="border-b border-zinc-800 bg-black p-6 lg:border-b-0 lg:border-r">
-              <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
-                <img
-                  src="/projects/lagrange-interpolation.png"
-                  alt="Lagrange interpolation explorer"
-                  className="h-full w-full object-contain"
+        {/* FUTURE RESEARCH */}
+
+        <article className="research-card mt-6 rounded-2xl p-8 sm:p-10">
+          <div className="grid items-center gap-8 lg:grid-cols-[1.3fr_0.7fr]">
+            <div>
+              <p className="section-label">
+                05 / Proposed Research Initiative
+              </p>
+
+              <h3 className="mt-5 text-3xl font-semibold">
+                AI Friend
+              </h3>
+
+              <p className="mt-3 text-sm text-blue-400">
+                Concept and Research Planning
+              </p>
+
+              <p className="mt-5 max-w-3xl text-base leading-8 text-slate-400">
+                A proposed research initiative exploring
+                consent-based multimodal personality modeling,
+                personalized conversational systems, and
+                long-term contextual memory.
+              </p>
+
+              <p className="mt-4 text-sm leading-7 text-slate-400">
+                The proposed framework prioritizes explicit consent,
+                privacy, transparency, and responsible interaction
+                design. Implementation and experimental validation
+                have not yet been completed.
+              </p>
+
+              <div className="mt-6">
+                <Tags
+                  items={[
+                    "Multimodal AI",
+                    "Personalization",
+                    "Conversational Systems",
+                    "AI Ethics",
+                  ]}
                 />
               </div>
             </div>
 
-            {/* Project information */}
-            <div className="flex flex-col justify-between p-8 sm:p-10 lg:p-12">
-              <div>
-                <div className="mb-8 flex items-center justify-between">
-                  <span className="font-mono text-sm text-blue-400">
-                    01 / INTERACTIVE MATHEMATICS
-                  </span>
+            <div className="rounded-xl border border-slate-800 bg-slate-950/70 p-6">
+              <p className="section-label mb-6">
+                Proposed Research Areas
+              </p>
 
-                  <span className="text-sm text-zinc-600">
-                    Numerical Analysis
-                  </span>
-                </div>
-
-                <h3 className="text-4xl font-semibold tracking-tight">
-                  Lagrange Interpolation Explorer
-                </h3>
-
-                <p className="mt-3 font-mono text-sm text-zinc-500">
-                  Numerical Analysis · Interactive Web Demo
-                </p>
-
-                <p className="mt-7 max-w-xl text-base leading-7 text-zinc-400">
-                  A browser-based numerical-analysis application adapted from
-                  my original Maple Lagrange interpolation project. The
-                  explorer lets users interactively study how polynomial
-                  degree, interpolation interval, node placement, and target
-                  functions affect Lagrange polynomial approximation and
-                  interpolation error.
-                </p>
-
-                <p className="mt-5 max-w-xl text-base leading-7 text-zinc-400">
-                  Users can select built-in functions or enter their own
-                  mathematical expressions, compare the original function with
-                  the interpolating polynomial, examine individual Lagrange
-                  basis functions, and visualize absolute interpolation error
-                  in real time.
-                </p>
-
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {[
-                    "TypeScript",
-                    "React",
-                    "Recharts",
-                    "Math.js",
-                    "Maple",
-                    "Lagrange Interpolation",
-                    "Numerical Analysis",
-                    "Error Analysis",
-                  ].map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full border border-zinc-800 px-3 py-1.5 text-xs text-zinc-400"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-12">
-                <p className="text-sm leading-6 text-zinc-500">
-                  Features adjustable polynomial degree, custom mathematical
-                  functions, equally spaced interpolation nodes, Lagrange basis
-                  visualization, degree animation, live polynomial generation,
-                  and maximum-error analysis.
-                </p>
-
-                <div className="mt-8">
-                  <a
-                    href="/projects/lagrange"
-                    className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition hover:bg-blue-400"
-                  >
-                    Launch Interactive Demo ↗
-                  </a>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* PROJECT 02 — PhysicsPy */}
-        <div className="mt-8 overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950">
-          <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-            {/* Project information */}
-            <div className="flex flex-col justify-between p-8 sm:p-10 lg:p-12">
-              <div>
-                <div className="mb-8 flex items-center justify-between">
-                  <span className="font-mono text-sm text-blue-400">
-                    02 / SCIENTIFIC COMPUTING
-                  </span>
-
-                  <span className="text-sm text-zinc-600">
-                    Numerical Physics
-                  </span>
-                </div>
-
-                <h3 className="text-4xl font-semibold tracking-tight">
-                  PhysicsPy
-                </h3>
-
-                <p className="mt-3 font-mono text-sm text-zinc-500">
-                  Numerical Physics Toolkit
-                </p>
-
-                <p className="mt-7 max-w-xl text-base leading-7 text-zinc-400">
-                  A Python toolkit for solving and visualizing problems in
-                  numerical mathematics and physics. The project combines
-                  numerical algorithms with simulations from classical
-                  mechanics, cosmology, and quantum mechanics.
-                </p>
-
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {[
-                    "Python",
-                    "NumPy",
-                    "Matplotlib",
-                    "Numerical Methods",
-                    "Physics",
-                    "Pytest",
-                  ].map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full border border-zinc-800 px-3 py-1.5 text-xs text-zinc-400"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-12 flex items-center gap-6 text-sm">
-                <a
-                  href="https://github.com/teddybet/numerical-physics-toolkit"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-medium text-white transition hover:text-blue-400"
+              {[
+                "Multimodal representation",
+                "Contextual memory",
+                "Personality modeling",
+                "Privacy and consent",
+              ].map((item, index) => (
+                <div
+                  key={item}
+                  className="flex items-center gap-4 border-b border-slate-800 py-4 last:border-0"
                 >
-                  View GitHub ↗
-                </a>
-
-                <a
-                  href="#"
-                  className="text-zinc-500 transition hover:text-white"
-                >
-                  Project Details →
-                </a>
-              </div>
-            </div>
-
-            {/* Project visuals */}
-            <div className="relative min-h-[520px] border-t border-zinc-800 bg-black p-6 lg:border-l lg:border-t-0">
-              <div className="grid h-full grid-cols-2 gap-4">
-                <div className="col-span-2 overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
-                  <img
-                    src="/projects/orbit.png"
-                    alt="PhysicsPy planetary orbit simulation"
-                    className="h-64 w-full object-contain object-center opacity-90"
-                  />
-                </div>
-
-                <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
-                  <img
-                    src="/projects/expansion_history.png"
-                    alt="PhysicsPy cosmological expansion history"
-                    className="h-48 w-full object-contain object-center opacity-85"
-                  />
-                </div>
-
-                <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-950">
-                  <img
-                    src="/projects/particle_in_box_wavefunctions.png"
-                    alt="PhysicsPy quantum particle wavefunctions"
-                    className="h-48 w-full object-contain object-center opacity-85"
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* PROJECT 03 — AI-Generated Code Research */}
-        <div className="mt-8 overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-950">
-          <div className="grid lg:grid-cols-[0.9fr_1.1fr]">
-            {/* Project information */}
-            <div className="flex flex-col justify-between p-8 sm:p-10 lg:p-12">
-              <div>
-                <div className="mb-8 flex items-center justify-between">
-                  <span className="font-mono text-sm text-blue-400">
-                    03 / AI RESEARCH
+                  <span className="font-mono text-xs text-blue-400">
+                    0{index + 1}
                   </span>
 
-                  <span className="text-sm text-zinc-600">
-                    Data Science
+                  <span className="text-sm text-slate-300">
+                    {item}
                   </span>
                 </div>
-
-                <h3 className="max-w-xl text-4xl font-semibold tracking-tight">
-                  Reducing Logical Errors in AI-Generated Code
-                </h3>
-
-                <p className="mt-3 font-mono text-sm text-zinc-500">
-                  Prompt Design &amp; Statistical Analysis
-                </p>
-
-                <p className="mt-7 max-w-xl text-base leading-7 text-zinc-400">
-                  A collaborative experimental study investigating whether
-                  detailed prompts can reduce logical errors in AI-generated
-                  Python code for data aggregation tasks. The study compared
-                  simple and detailed prompts across 50 paired tasks and
-                  evaluated generated outputs against expected results.
-                </p>
-
-                <div className="mt-8 flex flex-wrap gap-2">
-                  {[
-                    "Python",
-                    "Pandas",
-                    "Prompt Engineering",
-                    "Data Analysis",
-                    "Statistical Testing",
-                    "GenAI",
-                  ].map((technology) => (
-                    <span
-                      key={technology}
-                      className="rounded-full border border-zinc-800 px-3 py-1.5 text-xs text-zinc-400"
-                    >
-                      {technology}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-10 border-t border-zinc-800 pt-7">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-600">
-                    My Contribution
-                  </p>
-
-                  <p className="mt-4 max-w-xl text-sm leading-6 text-zinc-400">
-                    Prompt development · Experiment execution · Code-output
-                    verification · Error classification · Research methodology ·
-                    Team coordination · Presentation
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Results dashboard */}
-            <div className="border-t border-zinc-800 bg-black p-8 sm:p-10 lg:border-l lg:border-t-0 lg:p-12">
-              <div className="flex h-full flex-col justify-between">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-[0.24em] text-blue-400">
-                    Experimental Results
-                  </p>
-
-                  <div className="mt-8">
-                    <div className="flex items-end gap-4">
-                      <span className="text-6xl font-semibold tracking-tight text-white sm:text-7xl">
-                        94%
-                      </span>
-
-                      <span className="pb-2 text-2xl text-zinc-600">→</span>
-
-                      <span className="text-6xl font-semibold tracking-tight text-blue-400 sm:text-7xl">
-                        100%
-                      </span>
-                    </div>
-
-                    <p className="mt-3 text-sm text-zinc-500">
-                      Logical accuracy
-                    </p>
-                  </div>
-
-                  <div className="mt-10 space-y-7">
-                    <div>
-                      <div className="mb-3 flex items-center justify-between text-sm">
-                        <span className="text-zinc-400">Simple Prompt</span>
-
-                        <span className="font-mono text-zinc-500">
-                          47 / 50
-                        </span>
-                      </div>
-
-                      <div className="h-2 overflow-hidden rounded-full bg-zinc-900">
-                        <div className="h-full w-[94%] rounded-full bg-zinc-500" />
-                      </div>
-                    </div>
-
-                    <div>
-                      <div className="mb-3 flex items-center justify-between text-sm">
-                        <span className="text-white">Detailed Prompt</span>
-
-                        <span className="font-mono text-blue-400">
-                          50 / 50
-                        </span>
-                      </div>
-
-                      <div className="h-2 overflow-hidden rounded-full bg-zinc-900">
-                        <div className="h-full w-full rounded-full bg-blue-400" />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-12 grid grid-cols-3 border-t border-zinc-800 pt-8">
-                  <div>
-                    <p className="text-2xl font-semibold text-white">100</p>
-
-                    <p className="mt-2 text-xs text-zinc-600">
-                      Code Samples
-                    </p>
-                  </div>
-
-                  <div className="border-l border-zinc-800 pl-6">
-                    <p className="text-2xl font-semibold text-white">
-                      6% → 0%
-                    </p>
-
-                    <p className="mt-2 text-xs text-zinc-600">
-                      Logical Error Rate
-                    </p>
-                  </div>
-
-                  <div className="border-l border-zinc-800 pl-6">
-                    <p className="font-mono text-2xl font-semibold text-blue-400">
-                      0.0393
-                    </p>
-
-                    <p className="mt-2 text-xs text-zinc-600">p-value</p>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
-        </div>
+        </article>
       </section>
 
-      {/* Skills */}
-      <section id="skills" className="border-t border-zinc-900">
-        <div className="mx-auto max-w-7xl px-8 py-28">
-          <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
-            <div>
-              <p className="text-sm font-medium uppercase tracking-[0.28em] text-blue-400">
-                Skills
-              </p>
+      {/* EXPERIENCE */}
 
-              <p className="mt-5 font-mono text-sm leading-6 text-zinc-600">
-                Technical Toolkit
-                <br />
-                Languages · Methods · Tools
-              </p>
-            </div>
-
-            <div>
-              <h2 className="max-w-3xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
-                Tools and methods I use to
-                <span className="text-zinc-500">
-                  {" "}
-                  solve computational problems.
-                </span>
-              </h2>
-
-              <p className="mt-6 max-w-2xl text-base leading-7 text-zinc-400">
-                My technical foundation combines programming, data analysis,
-                numerical computing, and mathematical problem solving.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-20 grid border-t border-zinc-800 md:grid-cols-2 lg:grid-cols-4">
-            <div className="border-b border-zinc-800 py-8 md:border-r lg:border-b-0 lg:pr-8">
-              <span className="font-mono text-xs text-blue-400">01</span>
-
-              <h3 className="mt-6 text-lg font-medium text-white">
-                Programming &amp; Data
-              </h3>
-
-              <div className="mt-6 space-y-3 text-sm text-zinc-500">
-                <p>Python</p>
-                <p>R</p>
-                <p>SQL</p>
-                <p>Java</p>
-                <p>MATLAB</p>
-              </div>
-            </div>
-
-            <div className="border-b border-zinc-800 py-8 md:pl-8 lg:border-b-0 lg:border-r lg:px-8">
-              <span className="font-mono text-xs text-blue-400">02</span>
-
-              <h3 className="mt-6 text-lg font-medium text-white">
-                Scientific Computing
-              </h3>
-
-              <div className="mt-6 space-y-3 text-sm text-zinc-500">
-                <p>NumPy</p>
-                <p>Matplotlib</p>
-                <p>Maple</p>
-                <p>Numerical Methods</p>
-                <p>Simulation</p>
-              </div>
-            </div>
-
-            <div className="border-b border-zinc-800 py-8 md:border-r md:pr-8 lg:border-b-0 lg:px-8">
-              <span className="font-mono text-xs text-blue-400">03</span>
-
-              <h3 className="mt-6 text-lg font-medium text-white">
-                Data Science
-              </h3>
-
-              <div className="mt-6 space-y-3 text-sm text-zinc-500">
-                <p>Pandas</p>
-                <p>Machine Learning</p>
-                <p>Statistical Analysis</p>
-                <p>Data Visualization</p>
-                <p>Data Cleaning</p>
-              </div>
-            </div>
-
-            <div className="py-8 md:pl-8 lg:pl-8">
-              <span className="font-mono text-xs text-blue-400">04</span>
-
-              <h3 className="mt-6 text-lg font-medium text-white">
-                Development Tools
-              </h3>
-
-              <div className="mt-6 space-y-3 text-sm text-zinc-500">
-                <p>Git</p>
-                <p>GitHub</p>
-                <p>VS Code</p>
-                <p>Pytest</p>
-                <p>Jupyter</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Experience */}
       <section
         id="experience"
-        className="border-t border-zinc-900 bg-zinc-950/40"
+        className="border-y border-slate-800 bg-[#0b0f17]"
       >
-        <div className="mx-auto max-w-7xl px-8 py-28">
-          <div className="grid gap-16 lg:grid-cols-[0.7fr_1.3fr]">
-            <div>
-              <p className="text-sm font-medium uppercase tracking-[0.28em] text-blue-400">
-                Experience
-              </p>
+        <div className={`${container} py-24 sm:py-32`}>
+          <SectionHeading
+            label="04 / Experience"
+            title="Research, leadership, and applied data science."
+          />
 
-              <p className="mt-5 font-mono text-sm leading-6 text-zinc-600">
-                Field Data Collection
-                <br />
-                Community Research
-              </p>
-            </div>
+          <div className="space-y-6">
+            {[
+              {
+                date: "Fall 2026 — Present",
+                role: "Research Team Lead",
+                organization: "York University · Healthcare AI Capstone",
+                type: "Academic Research",
+                description:
+                  "Lead a capstone research team investigating healthcare AI fairness, population representativeness, and statistical reliability. Coordinate research planning, requirements analysis, documentation, and the design of statistical evaluation methods.",
+                tags: [
+                  "Research Leadership",
+                  "Responsible AI",
+                  "Statistical Evaluation",
+                ],
+              },
+              {
+                date: "2026 — Present",
+                role: "Volunteer Data Analyst and Researcher",
+                organization: "Samawada",
+                type: "Applied Research",
+                description:
+                  "Conduct environmental data analysis supporting water resource planning. Develop reproducible Python workflows, analyze satellite precipitation records, investigate seasonal variability, and communicate findings through scientific visualizations and research presentations.",
+                tags: [
+                  "Environmental Data",
+                  "Python",
+                  "Scientific Visualization",
+                ],
+              },
+              {
+                date: "Dec 2024 — Feb 2025",
+                role: "Survey Data Collection Representative",
+                organization: "York Centre Candidate Campaign",
+                type: "Field Experience",
+                description:
+                  "Conducted in-person surveys, collected structured community feedback, and recorded respondent information. Developed practical experience in primary data collection, survey administration, and communication with diverse populations.",
+                tags: [
+                  "Primary Data Collection",
+                  "Survey Administration",
+                  "Communication",
+                ],
+              },
+            ].map((experience) => (
+              <article
+                key={experience.role}
+                className="rounded-2xl border border-slate-800 bg-[#0e1420] p-7 sm:p-9"
+              >
+                <div className="grid gap-6 lg:grid-cols-[0.35fr_1fr]">
 
-            <div>
-              <div className="border-t border-zinc-800 pt-8">
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-blue-400">
-                      Dec 2024 — Feb 2025
+                    <p className="font-mono text-xs text-blue-400">
+                      {experience.date}
                     </p>
 
-                    <h2 className="mt-4 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
-                      Survey Data Collection Representative
-                    </h2>
-
-                    <p className="mt-3 text-base text-zinc-500">
-                      York Centre Candidate Campaign · Toronto, Ontario
+                    <p className="mt-3 text-sm text-slate-500">
+                      {experience.type}
                     </p>
                   </div>
 
-                  <span className="text-sm text-zinc-600">
-                    Field Experience
-                  </span>
-                </div>
-
-                <div className="mt-10 grid gap-10 sm:grid-cols-[1.2fr_0.8fr]">
                   <div>
-                    <p className="max-w-2xl text-base leading-8 text-zinc-400">
-                      Conducted in-person surveys with residents across the York
-                      Centre community to collect information on voting
-                      preferences, candidate support, and election-related
-                      concerns. Recorded responses carefully and contributed to
-                      the collection of structured community feedback for
-                      campaign use.
+                    <h3 className="text-2xl font-semibold tracking-tight">
+                      {experience.role}
+                    </h3>
+
+                    <p className="mt-3 text-sm text-blue-300">
+                      {experience.organization}
                     </p>
 
-                    <p className="mt-6 max-w-2xl text-base leading-8 text-zinc-400">
-                      The role provided practical experience with primary data
-                      collection, communicating consistently with a diverse
-                      population, and gathering information directly from
-                      respondents in a real-world setting.
-                    </p>
-                  </div>
-
-                  <div className="border-l border-zinc-800 pl-8">
-                    <p className="font-mono text-xs uppercase tracking-[0.2em] text-zinc-600">
-                      Experience Areas
+                    <p className="mt-5 max-w-3xl text-base leading-8 text-slate-400">
+                      {experience.description}
                     </p>
 
-                    <div className="mt-6 space-y-4 text-sm text-zinc-400">
-                      <p>Survey Administration</p>
-                      <p>Primary Data Collection</p>
-                      <p>Accurate Response Recording</p>
-                      <p>Community Engagement</p>
-                      <p>Field Communication</p>
+                    <div className="mt-6">
+                      <Tags items={experience.tags} />
                     </div>
                   </div>
+
                 </div>
-              </div>
-            </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Contact */}
+      {/* TECHNICAL EXPERTISE */}
+
+      <section id="skills" className={`${container} py-24 sm:py-32`}>
+        <SectionHeading
+          label="05 / Technical Expertise"
+          title="A multidisciplinary computational toolkit."
+          description="Programming languages, mathematical methods, research techniques, and development tools used across my academic and applied research projects."
+        />
+
+        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {skills.map((skill) => (
+            <article
+              key={skill.title}
+              className="research-card rounded-2xl p-7"
+            >
+              <p className="font-mono text-xs text-blue-400">
+                {skill.number}
+              </p>
+
+              <h3 className="mt-5 text-xl font-semibold">
+                {skill.title}
+              </h3>
+
+              <div className="mt-6 space-y-3">
+                {skill.items.map((item) => (
+                  <div
+                    key={item}
+                    className="flex items-center gap-3 text-sm text-slate-400"
+                  >
+                    <span className="h-1 w-1 rounded-full bg-blue-400" />
+                    {item}
+                  </div>
+                ))}
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      {/* CONTACT */}
+
       <section
         id="contact"
-        className="border-t border-zinc-900 bg-zinc-950/40"
+        className="hero-glow border-t border-slate-800 bg-[#0b0f17]"
       >
-        <div className="mx-auto max-w-7xl px-8 py-28">
-          <div className="grid gap-16 lg:grid-cols-[0.7fr_1.3fr]">
-            <div>
-              <p className="text-sm font-medium uppercase tracking-[0.28em] text-blue-400">
-                Contact
-              </p>
-
-              <p className="mt-5 font-mono text-sm leading-6 text-zinc-600">
-                Toronto, Canada
-                <br />
-                Open to opportunities
-              </p>
-            </div>
+        <div className={`${container} py-24 sm:py-32`}>
+          <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr]">
 
             <div>
-              <h2 className="max-w-4xl text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
-                Interested in data, mathematics,
-                <span className="text-zinc-500">
-                  {" "}
-                  and meaningful computational problems.
+              <p className="section-label mb-5">
+                06 / Contact
+              </p>
+
+              <h2 className="text-4xl font-semibold leading-tight tracking-tight sm:text-6xl">
+                Let&apos;s explore
+                <span className="gradient-text block">
+                  meaningful problems.
                 </span>
               </h2>
 
-              <p className="mt-8 max-w-2xl text-lg leading-8 text-zinc-400">
-                I&apos;m interested in opportunities to learn, collaborate, and
-                apply data science and computational methods to challenging
+              <p className="mt-7 max-w-xl text-base leading-8 text-slate-400">
+                I am interested in graduate research, machine
+                learning, applied mathematics, and opportunities
+                to collaborate on computationally challenging
                 problems.
               </p>
 
-              <div className="mt-12 flex flex-wrap gap-x-8 gap-y-5">
+              <div className="mt-8">
                 <a
                   href="https://mail.google.com/mail/?view=cm&fs=1&to=teddybet@my.yorku.ca"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-b border-zinc-700 pb-1 text-sm font-medium text-white transition hover:border-blue-400 hover:text-blue-400"
+                  className={primaryButton}
                 >
-                  Email ↗
-                </a>
-
-                <a
-                  href="https://github.com/teddybet/numerical-physics-toolkit/tree/main/src/physicspy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-b border-zinc-700 pb-1 text-sm font-medium text-white transition hover:border-blue-400 hover:text-blue-400"
-                >
-                  GitHub ↗
-                </a>
-
-                <a
-                  href="https://www.linkedin.com/in/tewodros-tadesse"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-b border-zinc-700 pb-1 text-sm font-medium text-white transition hover:border-blue-400 hover:text-blue-400"
-                >
-                  LinkedIn ↗
-                </a>
-
-                <a
-                  href="/resume.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="border-b border-zinc-700 pb-1 text-sm font-medium text-white transition hover:border-blue-400 hover:text-blue-400"
-                >
-                  Résumé ↗
+                  Get in Touch ↗
                 </a>
               </div>
             </div>
-          </div>
 
-          <div className="mt-28 flex flex-col gap-4 border-t border-zinc-800 pt-8 text-xs text-zinc-600 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 Tewodros Tolosa</p>
+            <div className="glass-panel rounded-2xl p-8">
+              <h3 className="text-xl font-semibold">
+                Tewodros Tadesse
+              </h3>
 
-            <p className="font-mono">
-              Data Science · Applied Mathematics · Computation
-            </p>
+              <p className="mt-3 text-sm leading-6 text-slate-400">
+                Data Science · York University
+                <br />
+                Toronto, Ontario, Canada
+              </p>
+
+              <div className="mt-7 divide-y divide-slate-800">
+                {[
+                  ["Email", "https://mail.google.com/mail/?view=cm&fs=1&to=teddybet@my.yorku.ca"],
+                  ["GitHub", github],
+                  [
+                    "LinkedIn",
+                    "https://www.linkedin.com/in/tewodros-tadesse",
+                  ],
+                  ["Résumé", "/resume.pdf"],
+                ].map(([label, href]) => (
+                  <a
+                    key={label}
+                    href={href}
+                    target={href.startsWith("mailto:") ? undefined : "_blank"}
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between py-4 text-sm text-slate-300 transition hover:text-blue-400"
+                  >
+                    {label}
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
           </div>
         </div>
       </section>
+
+      {/* FOOTER */}
+
+      <footer className="border-t border-slate-800 bg-[#080a0f]">
+        <div className={`${container} flex flex-col gap-4 py-8 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between`}>
+          <p>© 2026 Tewodros Tadesse</p>
+
+          <p className="font-mono">
+            Data Science · Applied Mathematics · Computation
+          </p>
+
+          <a href="#" className="transition hover:text-blue-400">
+            Back to top ↑
+          </a>
+        </div>
+      </footer>
+
     </main>
   );
 }
